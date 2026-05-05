@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Premium gradient loading ring
+    Thick gradient arc with sweep: #00C6FF → #0072FF → transparent
+    Thicker stroke + tighter inner radius for visual weight
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Outer soft glow ring -->
+    <item>
+        <shape android:shape="ring"
+            android:innerRadiusRatio="2.6"
+            android:thicknessRatio="20"
+            android:useLevel="false">
+            <gradient
+                android:startColor="#3300C6FF"
+                android:centerColor="#110072FF"
+                android:endColor="@android:color/transparent"
+                android:type="sweep" />
+        </shape>
+    </item>
+    <!-- Primary gradient arc -->
+    <item>
+        <shape android:shape="ring"
+            android:innerRadiusRatio="2.8"
+            android:thicknessRatio="14"
+            android:useLevel="false">
+            <gradient
+                android:startColor="#FF00C6FF"
+                android:centerColor="#FF0072FF"
+                android:endColor="@android:color/transparent"
+                android:type="sweep" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,34 @@
+{
+  "primary_model": {
+    "model_name": "yolov8n",
+    "model_file": "models/yolov8n.tflite",
+    "input_size": 640,
+    "input_channels": 3,
+    "quantized": false,
+    "normalize": "[0, 1]",
+    "output_shape": "[1, 84, 8400]",
+    "nms": "custom (IoU 0.45, conf 0.25)",
+    "labels": "COCO 80 classes",
+    "notes": "Export via: yolo export model=yolov8n.pt format=tflite. Place yolov8n.tflite in assets/models/."
+  },
+  "fallback_model": {
+    "model_name": "mobilenet_ssd_v2_coco",
+    "model_file": "models/mobilenet_ssd.tflite",
+    "input_size": 300,
+    "input_channels": 3,
+    "quantized": false,
+    "labels": "COCO 90 classes (with gaps)",
+    "notes": "Stock COCO model. Used automatically if yolov8n.tflite is not present."
+  },
+  "load_priority": [
+    "models/yolov8n.tflite (YOLO engine)",
+    "models/indoor_efficientdet.tflite (Task API engine)",
+    "models/mobilenet_ssd.tflite (Task API engine)"
+  ],
+  "how_to_get_yolov8n": {
+    "step_1": "pip install ultralytics",
+    "step_2": "yolo export model=yolov8n.pt format=tflite",
+    "step_3": "Copy yolov8n_saved_model/yolov8n_float32.tflite to app/src/main/assets/models/yolov8n.tflite",
+    "step_4": "Rebuild the app"
+  }
+}

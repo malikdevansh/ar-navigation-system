@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    themes.xml
+    ══════════════════════════════════════════════
+    Uses MaterialComponents parent (required by ARCore/SceneView
+    library compatibility) with Material 3 style color attributes
+    layered on top. This ensures backward compatibility.
+    ══════════════════════════════════════════════
+-->
+<resources>
+
+    <!-- ── Base App Theme ───────────────────────────── -->
+    <style name="Theme.ARIndoorNav" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary (MD2 compat) -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorPrimaryVariant">@color/primary_dark</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+
+        <!-- Secondary (MD2 compat) -->
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="colorSecondaryVariant">@color/secondary_dark</item>
+        <item name="colorOnSecondary">@color/on_secondary</item>
+
+        <!-- Surface / Background -->
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+
+        <!-- Error / Danger -->
+        <item name="colorError">@color/danger</item>
+        <item name="colorOnError">@color/on_danger</item>
+
+        <!-- System bars -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <!-- Window -->
+        <item name="android:windowBackground">@color/background</item>
+
+        <!-- Ripple -->
+        <item name="android:colorControlHighlight">@color/ripple_primary</item>
+    </style>
+
+    <!-- ── Immersive AR Theme (transparent system bars) ── -->
+    <style name="Theme.ARIndoorNav.Immersive" parent="Theme.ARIndoorNav">
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:windowTranslucentNavigation">true</item>
+    </style>
+
+    <!-- ── Button Styles ────────────────────────────── -->
+    <style name="Widget.ARNav.Button.Primary" parent="Widget.MaterialComponents.Button">
+        <item name="android:minHeight">@dimen/button_height_large</item>
+        <item name="cornerRadius">@dimen/radius_xl</item>
+        <item name="android:textSize">@dimen/text_body_large</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@color/primary</item>
+        <item name="android:textColor">@color/on_primary</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="Widget.ARNav.Button.Outlined" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/button_height_medium</item>
+        <item name="cornerRadius">@dimen/radius_xl</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="strokeColor">@color/border_accent</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/primary_light</item>
+        <item name="rippleColor">@color/ripple_primary</item>
+    </style>
+
+    <!-- ── Card Style ───────────────────────────────── -->
+    <style name="Widget.ARNav.Card" parent="">
+        <item name="android:background">@drawable/bg_settings_card</item>
+        <item name="android:padding">@dimen/spacing_lg</item>
+    </style>
+
+    <!-- ── Slider Style ─────────────────────────────── -->
+    <style name="Widget.ARNav.Slider" parent="Widget.MaterialComponents.Slider">
+        <item name="trackColorActive">@color/primary</item>
+        <item name="trackColorInactive">@color/surface_container_high</item>
+        <item name="thumbColor">@color/primary_light</item>
+        <item name="haloColor">@color/ripple_primary</item>
+        <item name="tickColorActive">@color/primary_light</item>
+        <item name="tickColorInactive">@color/surface_container_high</item>
+    </style>
+
+    <!-- ── Switch Style ─────────────────────────────── -->
+    <style name="Widget.ARNav.Switch" parent="Widget.MaterialComponents.CompoundButton.Switch">
+        <item name="thumbTint">@color/primary_light</item>
+        <item name="trackTint">@color/surface_container_high</item>
+    </style>
+
+    <!-- ── Text Appearances ─────────────────────────── -->
+    <style name="TextAppearance.ARNav.Headline" parent="TextAppearance.MaterialComponents.Headline4">
+        <item name="android:textSize">@dimen/text_headline</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="TextAppearance.ARNav.Title" parent="TextAppearance.MaterialComponents.Headline6">
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextAppearance.ARNav.Body" parent="TextAppearance.MaterialComponents.Body1">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.ARNav.Caption" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">@dimen/text_body_small</item>
+        <item name="android:textColor">@color/text_dimmed</item>
+    </style>
+
+    <style name="TextAppearance.ARNav.Label" parent="TextAppearance.MaterialComponents.Button">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+</resources>

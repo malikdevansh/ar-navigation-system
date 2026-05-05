@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Radial glow background behind loader icon — soft cyan halo -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <gradient
+        android:type="radial"
+        android:gradientRadius="120dp"
+        android:startColor="#2200C6FF"
+        android:centerColor="#0D0072FF"
+        android:endColor="@android:color/transparent" />
+</shape>

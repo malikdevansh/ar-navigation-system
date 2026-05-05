@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_ar_navigation.xml — PREMIUM
+    ══════════════════════════════════════════════
+    6-layer composited AR HUD:
+      1. Full-screen AR View
+      2. Detection overlay (Canvas)
+      3. Top status chips — gradient border, icon + text, pulse
+      4. Alert banner — danger gradient, slide-down
+      5. Bottom glassmorphism panel — 28dp corners, gradient highlight
+      6. Loading overlay (included)
+    ══════════════════════════════════════════════
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background">
+
+    <!-- ═══ LAYER 1: AR Camera View ═══════════════ -->
+    <io.github.sceneview.ar.ArSceneView
+        android:id="@+id/arSceneView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ═══ LAYER 2: Detection Overlay ════════════ -->
+    <com.navigationapp.ui.fragments.DetectionOverlayView
+        android:id="@+id/overlayView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ═══ LAYER 2.2: Critical Flash Overlay ════════════ -->
+    <View
+        android:id="@+id/flashOverlay"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#60FF0000"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ═══ LAYER 2.5: Arrow Guidance Overlay ════════════ -->
+    <ImageView
+        android:id="@+id/ivArrowOverlay"
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:src="@drawable/ic_navigation_arrow"
+        android:alpha="0.85"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ═══ LAYER 3: Top Status HUD ═══════════════ -->
+    <LinearLayout
+        android:id="@+id/topStatusBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingTop="44dp"
+        android:paddingBottom="12dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Detection count chip — gradient border pill -->
+        <LinearLayout
+            android:id="@+id/chipDetectionCount"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_status_chip"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
+
+            <!-- Live detection dot -->
+            <View
+                android:id="@+id/dotDetection"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@color/safe"
+                android:layout_marginEnd="8dp" />
+
+            <TextView
+                android:id="@+id/tvDetectionCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/no_objects"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:contentDescription="@string/cd_detection_count" />
+
+        </LinearLayout>
+
+        <!-- Spacer -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- AI Status chip — gradient border, AI pulse icon -->
+        <LinearLayout
+            android:id="@+id/chipAiStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_status_chip"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp">
+
+            <ImageView
+                android:id="@+id/ivAiIcon"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:src="@drawable/ic_ai_active"
+                android:contentDescription="@string/cd_ai_status"
+                android:layout_marginEnd="6dp" />
+
+            <TextView
+                android:id="@+id/tvAiStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/ai_active"
+                android:textColor="#FF00C6FF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:contentDescription="@string/cd_ai_status" />
+
+        </LinearLayout>
+
+        <!-- Spacer -->
+        <View
+            android:layout_width="20dp"
+            android:layout_height="1dp" />
+
+        <!-- Demo Mode Toggle -->
+        <ImageButton
+            android:id="@+id/btnToggleDemo"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_status_chip"
+            android:src="@android:drawable/ic_menu_info_details"
+            android:contentDescription="Demo Mode Toggle" />
+
+    </LinearLayout>
+
+    <!-- ═══ LAYER 3.5: Demo Mode Details Panel ═══════════════ -->
+    <LinearLayout
+        android:id="@+id/demoPanel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="#80000000"
+        android:padding="16dp"
+        android:visibility="gone"
+        app:layout_constraintTop_toBottomOf="@id/topStatusBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="16dp">
+
+        <TextView android:id="@+id/tvDemoFps" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:text="FPS: --"/>
+        <TextView android:id="@+id/tvDemoCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:text="Count: 0"/>
+        <TextView android:id="@+id/tvDemoConfidence" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:text="Confidence: 0%"/>
+        <TextView android:id="@+id/tvDemoDirection" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="12sp" android:textStyle="bold" android:text="Dir: FORWARD"/>
+    </LinearLayout>
+
+    <!-- ═══ LAYER 4: Alert Banner ═════════════════ -->
+    <LinearLayout
+        android:id="@+id/alertBanner"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="@drawable/bg_alert_banner"
+        android:padding="14dp"
+        android:visibility="gone"
+        android:translationY="-100dp"
+        app:layout_constraintTop_toBottomOf="@id/topStatusBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp">
+
+        <TextView
+            android:id="@+id/tvObstacleAlert"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text=""
+            android:textColor="@color/on_danger"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:drawablePadding="8dp"
+            android:lineSpacingMultiplier="1.2"
+            android:contentDescription="@string/cd_obstacle_alert" />
+
+    </LinearLayout>
+
+    <!-- ═══ LAYER 5: Bottom Glassmorphism Panel ════ -->
+    <LinearLayout
+        android:id="@+id/bottomPanel"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_glassmorphism_panel"
+        android:paddingTop="16dp"
+        android:paddingBottom="28dp"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:elevation="8dp"
+        android:alpha="0"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- ── Drag handle (gradient pill) ── -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_drag_handle"
+            android:layout_marginBottom="16dp" />
+
+        <!-- ── Navigation Instruction (large, bold, centered) ── -->
+        <TextView
+            android:id="@+id/tvNavigationInstruction"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/initializing_ar"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.3"
+            android:letterSpacing="0.01"
+            android:contentDescription="@string/cd_navigation_instruction"
+            android:layout_marginBottom="14dp" />
+
+        <!-- ── Confidence Meter Row ── -->
+        <LinearLayout
+            android:id="@+id/confidenceRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/confidence_label"
+                android:textColor="@color/text_dimmed"
+                android:textSize="12sp"
+                android:fontFamily="sans-serif-medium"
+                android:layout_marginEnd="10dp" />
+
+            <ProgressBar
+                android:id="@+id/progressConfidence"
+                style="@android:style/Widget.ProgressBar.Horizontal"
+                android:layout_width="0dp"
+                android:layout_height="6dp"
+                android:layout_weight="1"
+                android:max="100"
+                android:progress="0"
+                android:progressDrawable="@drawable/bg_confidence_bar"
+                android:contentDescription="@string/cd_confidence_meter" />
+
+            <TextView
+                android:id="@+id/tvConfidenceValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0%"
+                android:textColor="#FF00C6FF"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium"
+                android:layout_marginStart="10dp" />
+
+        </LinearLayout>
+
+        <!-- ── Divider ── -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider"
+            android:layout_marginBottom="12dp" />
+
+        <!-- ── Direction Guidance Row ── -->
+        <LinearLayout
+            android:id="@+id/directionRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/ivDirectionArrow"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_navigation_arrow"
+                android:contentDescription="@string/cd_navigation_instruction"
+                android:layout_marginEnd="10dp" />
+
+            <TextView
+                android:id="@+id/tvDirectionGuidance"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/scanning_environment"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif"
+                android:lineSpacingMultiplier="1.3" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ═══ LAYER 6: Loading Overlay ══════════════ -->
+    <include
+        layout="@layout/layout_loading_overlay"
+        android:id="@+id/loadingOverlayInclude"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

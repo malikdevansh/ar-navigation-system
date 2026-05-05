@@ -1,0 +1,32 @@
+# Android / Gradle
+.gradle/
+.idea/
+local.properties
+/build
+build/
+/captures
+.externalNativeBuild
+.cxx
+*.log
+
+# TFLite model files (add your own — don't commit large binaries to git)
+app/src/main/assets/models/*.tflite
+
+# APKs
+*.apk
+*.aab
+*.ap_
+
+# Keystore files
+*.jks
+*.keystore
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pill-shaped drag handle with gradient -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:startColor="#3300C6FF"
+        android:endColor="#330072FF"
+        android:angle="0" />
+    <corners android:radius="100dp" />
+</shape>

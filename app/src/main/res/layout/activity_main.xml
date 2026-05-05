@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    activity_main.xml
+    ══════════════════════════════════════════════
+    Premium home screen with:
+      • Dark gradient background
+      • Large accessible title
+      • Glassmorphism status card
+      • Gradient CTA button
+      • Outlined settings button with icon
+    ══════════════════════════════════════════════
+-->
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background"
+    android:fitsSystemWindows="true">
+
+    <!-- ── Subtle gradient overlay at top ─────────── -->
+    <View
+        android:id="@+id/gradientOverlay"
+        android:layout_width="0dp"
+        android:layout_height="300dp"
+        android:alpha="0.4"
+        android:background="@drawable/bg_gradient_button"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- ── App Icon / Logo ───────────────────────── -->
+    <ImageView
+        android:id="@+id/ivAppIcon"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:src="@drawable/ic_radar_scan"
+        android:contentDescription="@string/cd_app_logo"
+        android:alpha="0"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="80dp" />
+
+    <!-- ── App Title ─────────────────────────────── -->
+    <TextView
+        android:id="@+id/tvTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_title"
+        android:textColor="@color/text_primary"
+        android:textSize="@dimen/text_headline"
+        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.02"
+        android:alpha="0"
+        app:layout_constraintTop_toBottomOf="@id/ivAppIcon"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/spacing_lg" />
+
+    <!-- ── Subtitle ──────────────────────────────── -->
+    <TextView
+        android:id="@+id/tvSubtitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_subtitle"
+        android:textColor="@color/text_secondary"
+        android:textSize="@dimen/text_body"
+        android:alpha="0"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/spacing_sm" />
+
+    <!-- ── Tagline ───────────────────────────────── -->
+    <TextView
+        android:id="@+id/tvTagline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/app_tagline"
+        android:textColor="@color/primary_light"
+        android:textSize="@dimen/text_body_small"
+        android:letterSpacing="0.08"
+        android:alpha="0"
+        app:layout_constraintTop_toBottomOf="@id/tvSubtitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/spacing_xs" />
+
+    <!-- ── Status Card (Glassmorphism) ───────────── -->
+    <LinearLayout
+        android:id="@+id/statusCard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="@drawable/rounded_card_bg"
+        android:padding="@dimen/spacing_base"
+        android:alpha="0"
+        app:layout_constraintTop_toBottomOf="@id/tvTagline"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="@dimen/spacing_xxxl"
+        android:layout_marginStart="@dimen/spacing_xl"
+        android:layout_marginEnd="@dimen/spacing_xl">
+
+        <!-- Status indicator dot -->
+        <ImageView
+            android:id="@+id/ivStatusIcon"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_radar_scan"
+            android:contentDescription="@string/cd_status_indicator"
+            android:layout_marginEnd="@dimen/spacing_md" />
+
+        <!-- Status text -->
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/status_checking"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_body"
+            android:contentDescription="@string/cd_status_indicator" />
+
+    </LinearLayout>
+
+    <!-- ── Start Navigation Button (Primary CTA) ── -->
+    <Button
+        android:id="@+id/btnStartNavigation"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/button_height_large"
+        android:text="@string/start_navigation"
+        android:textSize="@dimen/text_body_large"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:enabled="false"
+        android:letterSpacing="0.02"
+        android:textColor="@color/on_primary"
+        android:background="@drawable/bg_gradient_button"
+        android:stateListAnimator="@null"
+        android:contentDescription="@string/cd_start_nav"
+        android:alpha="0"
+        app:layout_constraintBottom_toTopOf="@id/btnSettings"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="@dimen/spacing_xl"
+        android:layout_marginEnd="@dimen/spacing_xl"
+        android:layout_marginBottom="@dimen/spacing_base" />
+
+    <!-- ── Settings Button (Outlined) ─────────── -->
+    <Button
+        android:id="@+id/btnSettings"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/button_height_medium"
+        android:text="@string/settings"
+        android:textSize="@dimen/text_body"
+        android:textAllCaps="false"
+        android:textColor="@color/primary_light"
+        android:background="@drawable/bg_outline_button"
+        android:stateListAnimator="@null"
+        android:drawableStart="@drawable/ic_settings"
+        android:drawablePadding="@dimen/spacing_sm"
+        android:gravity="center"
+        android:contentDescription="@string/cd_open_settings"
+        android:alpha="0"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="@dimen/spacing_xl"
+        android:layout_marginEnd="@dimen/spacing_xl"
+        android:layout_marginBottom="@dimen/spacing_xxl" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

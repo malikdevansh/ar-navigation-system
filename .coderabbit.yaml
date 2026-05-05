@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+early_access: false
+reviews:
+  profile: "assertive"
+  request_changes_workflow: true
+  high_level_summary: true
+  high_level_summary_placeholder: "@coderabbitai summary"
+  auto_title_placeholder: "@coderabbitai"
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  path_instructions:
+    - path: "app/src/main/res/**"
+      instructions: |
+        Review XML resources for:
+        - Accessibility: all interactive views must have contentDescription
+        - Touch targets must be ≥ 48dp
+        - Text sizes must be ≥ 14sp for readability
+        - Color contrast: foreground/background must meet WCAG AA
+        - No hardcoded strings (use @string/ references)
+    - path: "app/src/main/java/com/navigationapp/ui/**"
+      instructions: |
+        Review UI code for:
+        - Memory leaks: animations must be cleaned up in onDestroy/onDetachedFromWindow
+        - ViewBinding: all views accessed via binding, not findViewById (except include layouts)
+        - Lifecycle-awareness: observe LiveData with lifecycle owner
+        - Thread safety: UI operations must happen on main thread
+        - Accessibility: TalkBack support, content descriptions
+    - path: "app/src/main/java/com/navigationapp/viewmodel/**"
+      instructions: |
+        Review ViewModel code for:
+        - No Context references (prevents memory leaks)
+        - Use viewModelScope for coroutines
+        - LiveData exposure pattern: private MutableLiveData, public LiveData
+        - Thread safety when posting values from coroutines
+    - path: "app/src/main/res/drawable/**"
+      instructions: |
+        Review vector drawables for:
+        - fillColor must use hardcoded hex values, NOT @color/ references
+          (causes VectorDrawableCompat inflation crash)
+        - Viewport sizes should be consistent (24x24 for icons)
+  tools:
+    github-checks:
+      enabled: true
+    ruff:
+      enabled: false
+    eslint:
+      enabled: false
+    ktlint:
+      enabled: true
+    detekt:
+      enabled: true
+chat:
+  auto_reply: true

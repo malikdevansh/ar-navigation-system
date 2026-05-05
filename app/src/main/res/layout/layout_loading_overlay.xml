@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    layout_loading_overlay.xml — PREMIUM
+    ══════════════════════════════════════════════
+    Center-balanced scanning overlay (Step 2 + 5):
+      • Radial glow halo behind loader
+      • Layered gradient ring with smooth rotation
+      • Large bold scanning text
+      • Subtle gray subtext
+      • Rounded gradient progress bar with animation
+    ══════════════════════════════════════════════
+-->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/loadingOverlay"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/scrim_loader"
+    android:clickable="true"
+    android:focusable="true"
+    android:contentDescription="@string/cd_loading">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:layout_gravity="center"
+        android:paddingStart="40dp"
+        android:paddingEnd="40dp">
+
+        <!-- ── Glow halo (pulsing background behind ring) ── -->
+        <FrameLayout
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:layout_gravity="center_horizontal">
+
+            <!-- Radial soft glow -->
+            <View
+                android:id="@+id/viewLoaderGlow"
+                android:layout_width="160dp"
+                android:layout_height="160dp"
+                android:background="@drawable/bg_loader_glow"
+                android:layout_gravity="center" />
+
+            <!-- Rotating gradient ring -->
+            <ImageView
+                android:id="@+id/ivLoadingRing"
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                android:src="@drawable/bg_loading_circle"
+                android:contentDescription="@string/cd_loading"
+                android:layout_gravity="center" />
+
+        </FrameLayout>
+
+        <!-- ── Primary scanning text — bold, large, white ── -->
+        <TextView
+            android:id="@+id/tvLoadingText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/scanning_environment"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.01"
+            android:layout_marginTop="28dp"
+            android:gravity="center" />
+
+        <!-- ── Subtext — light gray, smaller ── -->
+        <TextView
+            android:id="@+id/tvLoadingSubtext"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/initializing_ar"
+            android:textColor="@color/text_dimmed"
+            android:textSize="14sp"
+            android:fontFamily="sans-serif"
+            android:layout_marginTop="8dp"
+            android:gravity="center" />
+
+        <!-- ── Progress bar — rounded gradient ── -->
+        <ProgressBar
+            android:id="@+id/progressLoading"
+            style="@android:style/Widget.ProgressBar.Horizontal"
+            android:layout_width="220dp"
+            android:layout_height="6dp"
+            android:layout_marginTop="28dp"
+            android:indeterminate="true"
+            android:progressDrawable="@drawable/bg_confidence_bar"
+            android:indeterminateTint="#FF00C6FF" />
+
+    </LinearLayout>
+
+</FrameLayout>

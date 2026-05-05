@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    dimens.xml
+    ══════════════════════════════════════════════
+    Consistent spacing, radii, elevation, and
+    type-size tokens for the design system.
+    ══════════════════════════════════════════════
+-->
+<resources>
+
+    <!-- ── Spacing System ───────────────────────────── -->
+    <dimen name="spacing_xxs">2dp</dimen>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+    <dimen name="spacing_base">16dp</dimen>
+    <dimen name="spacing_lg">20dp</dimen>
+    <dimen name="spacing_xl">24dp</dimen>
+    <dimen name="spacing_xxl">32dp</dimen>
+    <dimen name="spacing_xxxl">48dp</dimen>
+    <dimen name="spacing_huge">64dp</dimen>
+
+    <!-- ── Corner Radii ─────────────────────────────── -->
+    <dimen name="radius_xs">4dp</dimen>
+    <dimen name="radius_sm">8dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="radius_xl">24dp</dimen>
+    <dimen name="radius_xxl">32dp</dimen>
+    <dimen name="radius_pill">100dp</dimen>
+
+    <!-- ── Elevation ────────────────────────────────── -->
+    <dimen name="elevation_none">0dp</dimen>
+    <dimen name="elevation_low">2dp</dimen>
+    <dimen name="elevation_medium">4dp</dimen>
+    <dimen name="elevation_high">8dp</dimen>
+    <dimen name="elevation_very_high">12dp</dimen>
+
+    <!-- ── Typography Sizes ─────────────────────────── -->
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="text_body_small">14sp</dimen>
+    <dimen name="text_body">16sp</dimen>
+    <dimen name="text_body_large">18sp</dimen>
+    <dimen name="text_title_small">20sp</dimen>
+    <dimen name="text_title">24sp</dimen>
+    <dimen name="text_title_large">28sp</dimen>
+    <dimen name="text_headline">34sp</dimen>
+    <dimen name="text_display">42sp</dimen>
+
+    <!-- ── Touch Targets (Accessibility) ────────────── -->
+    <dimen name="touch_target_min">48dp</dimen>
+    <dimen name="button_height_large">72dp</dimen>
+    <dimen name="button_height_medium">56dp</dimen>
+    <dimen name="button_height_small">40dp</dimen>
+
+    <!-- ── Component Specific ───────────────────────── -->
+    <dimen name="status_chip_height">36dp</dimen>
+    <dimen name="bottom_panel_peek">140dp</dimen>
+    <dimen name="detection_box_stroke">6dp</dimen>
+    <dimen name="detection_label_text">14sp</dimen>
+    <dimen name="confidence_bar_height">6dp</dimen>
+    <dimen name="loading_icon_size">80dp</dimen>
+    <dimen name="toolbar_height">56dp</dimen>
+
+</resources>

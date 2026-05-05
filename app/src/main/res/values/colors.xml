@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    colors.xml
+    ══════════════════════════════════════════════
+    Material Design 3 Color System
+    Dark-mode-first palette optimized for:
+      • High contrast (WCAG AA minimum)
+      • Accessibility for visually impaired users
+      • Semantic color coding (danger/caution/safe)
+    ══════════════════════════════════════════════
+-->
+<resources>
+
+    <!-- ── Primary ──────────────────────────────────── -->
+    <color name="primary">#FF4D8DF7</color>
+    <color name="primary_dark">#FF1A3A6B</color>
+    <color name="primary_light">#FF7BABFF</color>
+    <color name="on_primary">#FFFFFFFF</color>
+    <color name="primary_container">#FF1C3A6E</color>
+    <color name="on_primary_container">#FFDAE2FF</color>
+
+    <!-- ── Secondary ────────────────────────────────── -->
+    <color name="secondary">#FF00E5FF</color>
+    <color name="secondary_dark">#FF00B8D4</color>
+    <color name="on_secondary">#FF003544</color>
+    <color name="secondary_container">#FF004D5E</color>
+    <color name="on_secondary_container">#FF70F0FF</color>
+
+    <!-- ── Tertiary ─────────────────────────────────── -->
+    <color name="tertiary">#FFB388FF</color>
+    <color name="on_tertiary">#FF1F0048</color>
+
+    <!-- ── Surface / Background ─────────────────────── -->
+    <color name="background">#FF060A14</color>
+    <color name="surface">#FF0A0E1A</color>
+    <color name="surface_dim">#FF080C16</color>
+    <color name="surface_container">#FF101628</color>
+    <color name="surface_container_high">#FF151C32</color>
+    <color name="surface_card">#FF121830</color>
+    <color name="surface_elevated">#FF182040</color>
+    <color name="on_surface">#FFFFFFFF</color>
+    <color name="on_surface_variant">#FF8B92A8</color>
+
+    <!-- ── Semantic: Danger / Warning / Safe ─────────── -->
+    <color name="danger">#FFFF3D57</color>
+    <color name="danger_dark">#FFCC0033</color>
+    <color name="danger_surface">#33FF3D57</color>
+    <color name="on_danger">#FFFFFFFF</color>
+
+    <color name="warning">#FFFFB300</color>
+    <color name="warning_dark">#FFF57F17</color>
+    <color name="warning_surface">#33FFB300</color>
+    <color name="on_warning">#FF1A1000</color>
+
+    <color name="safe">#FF00E676</color>
+    <color name="safe_dark">#FF00C853</color>
+    <color name="safe_surface">#3300E676</color>
+    <color name="on_safe">#FF00210E</color>
+
+    <!-- ── Text Colors ──────────────────────────────── -->
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FF8B92A8</color>
+    <color name="text_dimmed">#FF5A6178</color>
+    <color name="text_disabled">#66FFFFFF</color>
+
+    <!-- ── Glassmorphism / Overlay ───────────────────── -->
+    <color name="glass_background">#CC121830</color>
+    <color name="glass_background_light">#AA121830</color>
+    <color name="glass_border">#33FFFFFF</color>
+    <color name="glass_border_accent">#554D8DF7</color>
+    <color name="overlay_dark">#CC000000</color>
+    <color name="overlay_light">#88000000</color>
+    <color name="scrim">#E6060A14</color>
+    <color name="scrim_loader">#F0050912</color>
+
+    <!-- ── Gradient Endpoints ───────────────────────── -->
+    <color name="gradient_primary_start">#FF00C6FF</color>
+    <color name="gradient_primary_mid">#FF0096FF</color>
+    <color name="gradient_primary_end">#FF0072FF</color>
+    <color name="gradient_loader_start">#FF00C6FF</color>
+    <color name="gradient_loader_end">#FF0072FF</color>
+    <color name="gradient_loader_glow">#4400C6FF</color>
+    <color name="gradient_danger_start">#FFFF3D57</color>
+    <color name="gradient_danger_end">#FFFF6B6B</color>
+    <color name="gradient_surface_start">#FF0A0E1A</color>
+    <color name="gradient_surface_end">#FF151C32</color>
+
+    <!-- ── Divider / Border ─────────────────────────── -->
+    <color name="divider">#1AFFFFFF</color>
+    <color name="border">#33FFFFFF</color>
+    <color name="border_accent">#664D8DF7</color>
+
+    <!-- ── Ripple ───────────────────────────────────── -->
+    <color name="ripple_light">#1AFFFFFF</color>
+    <color name="ripple_primary">#334D8DF7</color>
+
+    <!-- ── Legacy (kept for launcher icon) ──────────── -->
+    <color name="ic_launcher_background">#FF4D8DF7</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+</resources>

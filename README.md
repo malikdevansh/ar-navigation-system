@@ -128,9 +128,3 @@ app/src/main/java/com/navigationapp/
 - [ ] **Semantic Segmentation:** Move beyond bounding boxes to full pixel-wise understanding of walkable terrain.
 
 ---
-
-## 📝 Author & License
-
-Built with precision by **[Your Name]**.
-
-Released under the [MIT License](LICENSE).
